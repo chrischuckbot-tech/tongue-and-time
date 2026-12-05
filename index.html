@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ea">
+  <meta name="description" content="Trace the history of English homophones on an interactive timeline and hear their reconstructed pronunciations.">
+  <title>Tongue &amp; Time · An English sound archive</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#timeline">Skip to the timeline</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#" aria-label="Tongue and Time home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Tongue <em>&amp;</em> Time</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#timeline">Timeline</a>
+        <a href="#word-index">Word index</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label">An English sound archive</p>
+        <h1 id="title">Every word<br> <em>has a past.</em></h1>
+        <p class="hero-intro">Why do <em>meat</em> and <em>meet</em> sound the same? Travel through a thousand years of spoken English and hear how different words came to share a sound.</p>
+      </div>
+      <figure class="hero-art"><img src="./assets/gramophone.webp" width="960" height="640" alt=""></figure>
+    </section>
+
+    <section id="timeline" class="exhibit" tabindex="-1" aria-labelledby="timeline-heading">
+      <header class="exhibit-header">
+        <div>
+          <h2 id="timeline-heading">Pronunciation timeline</h2>
+          <p id="timeline-hint">Drag the handle or choose an era, then play its pronunciations.</p>
+        </div>
+        <label class="pair-control" for="pair-select">Word pair
+          <select id="pair-select"></select>
+        </label>
+      </header>
+      <div class="timeline-controls">
+        <div class="ruler">
+          <span class="ruler-ticks" aria-hidden="true"></span>
+          <input id="era-range" type="range" min="0" max="4" step="1" value="1" aria-label="Pronunciation era" aria-describedby="timeline-hint">
+        </div>
+        <div class="era-list" id="era-list" role="group" aria-label="Jump to an era"></div>
+      </div>
+
+      <div class="specimens">
+        <div class="specimen-heading">
+          <div class="edition">
+            <span class="eyebrow" id="selected-date"></span>
+            <h3 id="selected-era"></h3>
+          </div>
+          <div class="playback-controls">
+            <label class="play-on-change"><input type="checkbox" id="play-on-change"> Play on era change</label>
+            <button type="button" class="compare" id="compare">
+              <span class="play-icon" aria-hidden="true"></span><span id="compare-label">Play both</span>
+            </button>
+          </div>
+        </div>
+        <div class="word-grid" id="word-grid"></div>
+        <div class="sound-note">
+          <span class="note-mark" aria-hidden="true">✧</span>
+          <div>
+            <h4 id="note-heading"></h4>
+            <p id="note-copy"></p>
+          </div>
+        </div>
+      </div>
+      <p class="audio-status" id="audio-status" role="status"></p>
+      <span id="edition-status" class="sr-only" role="status"></span>
+      <noscript><p class="no-script">Enable JavaScript to explore the timeline and play the audio.</p></noscript>
+    </section>
+
+    <section id="word-index" class="word-index" aria-labelledby="index-heading">
+      <h2 id="index-heading">Word index</h2>
+      <div class="index-grid" id="index-grid"></div>
+    </section>
+
+    <section id="sources" class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">About the pronunciations</h2>
+      <p>Each stop represents a plausible pronunciation from roughly that time. Historical speech varied across regions and speakers. The audio is synthesized from phonetic reconstructions, and the symbols between slashes use the International Phonetic Alphabet (IPA).</p>
+      <details>
+        <summary>Sources and further reading</summary>
+        <ul>
+          <li>Bosworth–Toller Anglo-Saxon Dictionary, <a href="https://bosworthtoller.com/22712"><i>mete</i></a>, <a href="https://bosworthtoller.com/22709"><i>mētan</i></a>, <a href="https://bosworthtoller.com/027500"><i>sēon</i></a>, <a href="https://bosworthtoller.com/023718"><i>niht</i></a> and <a href="https://bosworthtoller.com/6460"><i>cniht</i></a></li>
+          <li><a href="https://cpercy.artsci.utoronto.ca/courses/MEPhonology.htm">University of Toronto, Middle English phonology</a></li>
+          <li><a href="https://www.uni-bamberg.de/fileadmin/uni/fakultaeten/split_lehrstuehle/englische_sprachwissenschaft/personen/dokumente/Schlueter/EModE_Phonology_JS_offprint.pdf#page=8">Julia Schlüter, <i>Early Modern English Phonology</i></a></li>
+          <li><a href="https://lel.ed.ac.uk/ihd/laeme2/laeme_intro_ch2.html">University of Edinburgh, <i>A Linguistic Atlas of Early Middle English</i></a></li>
+          <li><a href="https://www.pure.ed.ac.uk/ws/portalfiles/portal/8169394/Laing_..._indd.pdf">Margaret Laing, <i>Early Middle English Knight</i></a></li>
+          <li><a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association, IPA chart</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <span>Tongue &amp; Time</span>
+    <a href="#timeline">Back to the timeline ↑</a>
+  </footer>
+
+  <template id="word-card">
+    <article class="word-card">
+      <div class="word-text">
+        <p class="word-label eyebrow"></p>
+        <h4 class="word-form"></h4>
+        <p class="word-ipa"></p>
+        <p class="word-meaning"></p>
+      </div>
+      <div class="word-sound">
+        <button type="button" class="word-play"><span class="play-icon" aria-hidden="true"></span><span class="sr-only"></span></button>
+        <span class="waveform" aria-hidden="true"></span>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
