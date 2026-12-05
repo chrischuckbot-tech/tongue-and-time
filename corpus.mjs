@@ -1,3 +1,5 @@
+import { additionalTimelines } from "./timelines.mjs";
+
 export const eras = [
   { date: "c. 1000", name: "Old English" },
   { date: "c. 1400", name: "Middle English" },
@@ -103,4 +105,5 @@ export const pairs = [
       },
     ],
   },
+  ...additionalTimelines,
 ];

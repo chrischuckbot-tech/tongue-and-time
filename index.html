@@ -42,11 +42,11 @@
           <h2 id="timeline-heading">Pronunciation timeline</h2>
           <p id="timeline-hint">Drag the handle or choose an era, then play its pronunciations.</p>
         </div>
-        <label class="pair-control" for="pair-select">Word pair
-          <select id="pair-select"></select>
+        <label class="pair-control" for="pair-select">Historical pair
+          <select id="pair-select"><option value="" disabled>Choose a timeline</option></select>
         </label>
       </header>
-      <div class="timeline-controls">
+      <div class="timeline-controls" id="timeline-controls">
         <div class="ruler">
           <span class="ruler-ticks" aria-hidden="true"></span>
           <input id="era-range" type="range" min="0" max="4" step="1" value="1" aria-label="Pronunciation era" aria-describedby="timeline-hint">
@@ -68,6 +68,15 @@
           </div>
         </div>
         <div class="word-grid" id="word-grid"></div>
+        <article class="word-card modern-card" id="modern-card" hidden>
+          <div class="word-text">
+            <p class="word-label eyebrow">Shared pronunciation</p>
+            <h4 class="word-form" id="modern-words"></h4>
+            <p class="word-ipa" id="modern-ipa"></p>
+          </div>
+          <span class="waveform" id="modern-waveform" aria-hidden="true"></span>
+        </article>
+        <ul class="dictionary-links" id="dictionary-links" aria-label="Dictionary definitions" hidden></ul>
         <div class="sound-note">
           <span class="note-mark" aria-hidden="true">✧</span>
           <div>
@@ -83,12 +92,23 @@
 
     <section id="word-index" class="word-index" aria-labelledby="index-heading">
       <h2 id="index-heading">Word index</h2>
+      <p class="index-description" id="index-description"></p>
+      <div class="index-toolbar" role="search" aria-label="Find a word">
+        <label class="sr-only" for="index-search">Search words</label>
+        <input type="search" id="index-search" placeholder="Search a word, e.g. flower" autocomplete="off">
+        <label class="timeline-filter"><input id="timeline-filter" type="checkbox"> Historical timelines only</label>
+      </div>
+      <p class="result-count" id="result-count" role="status"></p>
       <div class="index-grid" id="index-grid"></div>
+      <nav class="index-pagination" id="index-pagination" aria-label="Word index pages" hidden>
+        <button type="button" id="index-prev">← Previous</button>
+        <button type="button" id="index-next">Next →</button>
+      </nav>
     </section>
 
     <section id="sources" class="sources" aria-labelledby="sources-heading">
       <h2 id="sources-heading">About the pronunciations</h2>
-      <p>Each stop represents a plausible pronunciation from roughly that time. Historical speech varied across regions and speakers. The audio is synthesized from phonetic reconstructions, and the symbols between slashes use the International Phonetic Alphabet (IPA).</p>
+      <p>Each historical stop represents a plausible pronunciation from roughly that time. The wider index uses present-day American English, including regional and alternate pronunciations. The audio is synthesized from phonetic transcriptions, and the symbols between slashes use the International Phonetic Alphabet (IPA).</p>
       <details>
         <summary>Sources and further reading</summary>
         <ul>
@@ -97,6 +117,9 @@
           <li><a href="https://www.uni-bamberg.de/fileadmin/uni/fakultaeten/split_lehrstuehle/englische_sprachwissenschaft/personen/dokumente/Schlueter/EModE_Phonology_JS_offprint.pdf#page=8">Julia Schlüter, <i>Early Modern English Phonology</i></a></li>
           <li><a href="https://lel.ed.ac.uk/ihd/laeme2/laeme_intro_ch2.html">University of Edinburgh, <i>A Linguistic Atlas of Early Middle English</i></a></li>
           <li><a href="https://www.pure.ed.ac.uk/ws/portalfiles/portal/8169394/Laing_..._indd.pdf">Margaret Laing, <i>Early Middle English Knight</i></a></li>
+          <li><a href="https://theses.ncl.ac.uk/jspui/bitstream/10443/5342/1/Warburton%20Jasmine%20Final%20submission.pdf#page=33">Jasmine Warburton, historical vowels in the FACE and GOAT sets</a></li>
+          <li><a href="https://github.com/cmusphinx/cmudict">The Carnegie Mellon University Pronouncing Dictionary</a></li>
+          <li>Cambridge Dictionary, <a href="https://dictionary.cambridge.org/pronunciation/english/cereal"><i>cereal</i></a> and <a href="https://dictionary.cambridge.org/us/pronunciation/english/serial"><i>serial</i></a>, and Merriam-Webster, <a href="https://www.merriam-webster.com/dictionary/thyme"><i>thyme</i></a></li>
           <li><a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association, IPA chart</a></li>
         </ul>
       </details>
